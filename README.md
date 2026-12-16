@@ -5,7 +5,7 @@
 <p align="center"><img src="https://img.shields.io/badge/licence-Apache--2.0-1D7F8C" alt="Licence: Apache-2.0"> <img src="https://img.shields.io/badge/MCP-read--only%20tools-1D7F8C" alt="MCP: read-only tools"></p>
 
 <p align="center"><b>Code standards that only get better: frozen files may shrink, never grow</b> · <i>Piawai kod yang hanya boleh menjadi lebih baik</i><br>
-<a href="https://youtu.be/nSb66Si2_Xo">Demo video</a> · <a href="JUDGES.md">Judges' guide</a> · <a href="SKILL.md">SKILL.md</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
+<a href="https://youtu.be/foOKLReUaSg">Demo video</a> · <a href="JUDGES.md">Judges' guide</a> · <a href="SKILL.md">SKILL.md</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 Ratchet is a Bitbucket merge check that freezes oversized files: a pull request that grows one from 1,432 to 1,498 lines fails.
