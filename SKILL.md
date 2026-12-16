@@ -1,0 +1,48 @@
+---
+name: ratchet-mcp
+description: Use the Ratchet MCP servers (Bitbucket and Jira) from an external agent such as Claude Code to check pull requests against a team's frozen code-size baseline, explain why a pull request fails the Ratchet check, and draft decision records.
+---
+
+# Ratchet over MCP (external agents)
+
+Ratchet ships two Atlassian Forge apps, each exposing an MCP server through Atlassian's Forge MCP gateway once a site admin
+has enabled MCP exposure for the app (Atlassian Administration → Connected apps):
+
+| Server | Tools |
+|---|---|
+| **Ratchet** (Ratchet for Bitbucket) | `check-pull-request`, `explain-failure`, `read-baseline`, `draft-decision-record` |
+| **Ratchet for Jira** | `issue-status`, `check-pull-request`, `explain-failure`, `draft-decision-record` |
+
+Connect with the app's MCP URL (`https://mcp.atlassian.com/forge/<appId>`), for example in Claude Code:
+`claude mcp add --transport http ratchet <url>`. Sign in with your Atlassian account when prompted.
+
+| App | App ID | MCP URL |
+|---|---|---|
+| Ratchet for Jira | `b44d24cf-c7aa-4296-b83d-a2df5453a6c8` | `https://mcp.atlassian.com/forge/b44d24cf-c7aa-4296-b83d-a2df5453a6c8` |
+| Ratchet (Bitbucket) | `32f8163f-456d-4084-9d18-265943c4e60b` | `https://mcp.atlassian.com/forge/32f8163f-456d-4084-9d18-265943c4e60b` |
+
+Tested from an outside client (MCP Inspector, 14 December 2026): `issue-status` and `draft-decision-record` on the Jira server.
+The other two Jira tools are deployed and not yet run from an outside client. The Bitbucket consent screen offered no workspace
+when I tried it, so its four tools have not been run from an outside client.
+
+Access: on the Bitbucket server every tool checks your own access to the repository first, so a repository you cannot see is
+refused. The Jira server checks your access to the issue only. Its `check-pull-request` and `explain-failure` then read the
+pull request that mentions that issue as the app, so anyone who can see the issue gets that pull request's file paths and line
+counts, even without access to the repository.
+
+## When to call which tool
+
+- "Why does PR 12 in acme/billing fail Ratchet?" → `explain-failure` with `workspace`, `repository`, `pullRequest`.
+  Explain each item in `sizes` (`grew` = grew past its frozen size, `new` = new file over the limit),
+  loosened `baseline.changes`, `decisionRecord` when `satisfied` is false, and `suppressions.raised` (files whose
+  lint or type suppression comments went up compared with the destination branch) when `suppressions.satisfied` is false.
+- "Can this PR merge?" → `check-pull-request` (verdict `passed`, `fails-check` or `can-tighten`).
+- "What is frozen on main?" → `read-baseline`.
+- "Which PRs for DEMO-12 pass?" → `issue-status` on the Jira server.
+- On the Jira server, `check-pull-request` and `explain-failure` take `issueKey` and `pullRequest` (the pull request must mention
+  that issue), plus `repository` only when the tool asks for it. `nextSteps` is the smallest change that makes each item pass.
+- A risky-path change needs a record → ask the author for title, background and decision, then `draft-decision-record`;
+  return the Markdown and the `path` to commit it at, or name one of `jiraLabels` to add to the linked issue instead.
+
+Rules: never invent a decision or a number; quote the tool's `message` for the verdict; pass `language: "ms"` for Malay.
+If a tool returns `ok: false`, show its `error` in one sentence and suggest the next step.
