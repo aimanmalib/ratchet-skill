@@ -5,15 +5,15 @@
 <p align="center"><img src="https://img.shields.io/badge/licence-Apache--2.0-1D7F8C" alt="Licence: Apache-2.0"> <img src="https://img.shields.io/badge/MCP-read--only%20tools-1D7F8C" alt="MCP: read-only tools"></p>
 
 <p align="center"><b>Code standards that only get better: frozen files may shrink, never grow</b> · <i>Piawai kod yang hanya boleh menjadi lebih baik</i><br>
-<a href="https://youtu.be/foOKLReUaSg">Demo video</a> · <a href="JUDGES.md">Judges' guide</a> · <a href="SKILL.md">SKILL.md</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
+<a href="https://youtu.be/foOKLReUaSg">▶︎ Demo video, 131 s</a> · <a href="JUDGES.md">Judges' guide</a> · <a href="SKILL.md">SKILL.md</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 Ratchet is a Bitbucket merge check that freezes oversized files: a pull request that grows one from 1,432 to 1,498 lines fails.
 
 <p align="center"><img src="media/pr-gagal-saiz.png" width="800" alt="Pull request 1: Ratchet fails the check because a frozen file grew from 1,432 to 1,498 lines"></p>
 
-Ratchet is a Bitbucket Cloud merge check built on Atlassian Forge, entered in **Codegeist 2026: Build with context. Ship with
-confidence.** Files that are already too big are frozen. A frozen file may shrink. It may not grow.
+Ratchet is a Bitbucket Cloud merge check built on Atlassian Forge, entered in
+**Codegeist 2026: Build with context. Ship with confidence.** Files that are already too big are frozen. A frozen file may shrink. It may not grow.
 
 This repository holds the open parts of the entry. The installation links are in the submission form, and the app source stays in
 a separate private repository.
