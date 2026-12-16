@@ -8,7 +8,7 @@
 <a href="https://youtu.be/nSb66Si2_Xo">Demo video</a> · <a href="JUDGES.md">Judges' guide</a> · <a href="SKILL.md">SKILL.md</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
-In the demo, one pull request grows a frozen file from 1,432 to 1,498 lines, and Ratchet fails it with the number to get back to.
+Ratchet is a Bitbucket merge check that freezes oversized files: a pull request that grows one from 1,432 to 1,498 lines fails.
 
 <p align="center"><img src="media/pr-gagal-saiz.png" width="800" alt="Pull request 1: Ratchet fails the check because a frozen file grew from 1,432 to 1,498 lines"></p>
 
