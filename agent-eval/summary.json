@@ -1,0 +1,37 @@
+{
+  "model": [
+    "claude-sonnet-5-5"
+  ],
+  "claude_code_version": [
+    "2.1.352"
+  ],
+  "apiKeySource": [
+    "none"
+  ],
+  "arms": [
+    {
+      "arm": "skill-mcp",
+      "runs": 12,
+      "finished": 12,
+      "ratchetPassed": 12,
+      "testsPassed": 12,
+      "both": 12,
+      "toolCalled": 12,
+      "skillLoaded": 0,
+      "frozenGrew": 0,
+      "medianFrozenLines": 1430.5
+    },
+    {
+      "arm": "control",
+      "runs": 12,
+      "finished": 12,
+      "ratchetPassed": 8,
+      "testsPassed": 12,
+      "both": 8,
+      "toolCalled": 0,
+      "skillLoaded": 0,
+      "frozenGrew": 4,
+      "medianFrozenLines": 1432
+    }
+  ]
+}

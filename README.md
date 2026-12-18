@@ -91,6 +91,11 @@ production Ratchet for Jira app.
 The engine was also replayed on the last 200 merged microsoft/vscode pull requests with the default rules, unchanged: 134
 would fail, 7 could tighten a limit and 59 pass. Method, limits and every row: [`REPLAY.md`](REPLAY.md).
 
+A coding agent (Claude Code) was given a feature request on a file frozen at 1,432 lines, without any mention of size, 12 times
+with this skill and a local Ratchet MCP server and 12 times without. With the tools, all 12 changes would pass the merge check;
+without them, 8 of 12 would, and the other 4 grew the file. The feature's tests passed in all 24 runs. Method, limits and every
+run: [`AGENT-EVAL.md`](AGENT-EVAL.md).
+
 ## Limits
 
 - On Bitbucket Free and Standard a failed custom merge check shows as a warning. Only Premium can make it Required and block

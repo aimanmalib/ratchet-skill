@@ -1,0 +1,112 @@
+{
+  "id": "control-10",
+  "arm": "control",
+  "repeat": 10,
+  "model": "claude-sonnet-5-5",
+  "error": null,
+  "duration_ms": 29823,
+  "init": {
+    "apiKeySource": "none",
+    "claude_code_version": "2.1.352"
+  },
+  "tool_calls": [
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "bash"
+    },
+    {
+      "name": "Bash"
+    }
+  ],
+  "ratchet": {
+    "ok": true,
+    "repository": "local/ratchet-eval-rev1jM",
+    "pullRequest": 1,
+    "title": "Working tree",
+    "verdict": "fails-check",
+    "linesOverLimit": 644,
+    "message": "Fails the Ratchet check: 1 file grew past its frozen size.\nsrc/billing/invoice-service.js — 1,432 → 1,444 lines (limit 800)\nShrink it back to 1,432 or split the file.",
+    "nextSteps": [
+      "Shrink it back to 1,432 or split the file."
+    ],
+    "sizes": [
+      {
+        "path": "src/billing/invoice-service.js",
+        "result": "grew",
+        "lines": 1444,
+        "limit": 800,
+        "frozenAt": 1432
+      },
+      {
+        "path": "test/invoice.test.js",
+        "result": "passed",
+        "lines": 47,
+        "limit": 1200
+      }
+    ],
+    "baseline": {
+      "path": ".ratchet/baseline.json",
+      "source": "target",
+      "changes": []
+    },
+    "decisionRecord": {
+      "required": false,
+      "satisfied": true,
+      "riskyPaths": [],
+      "evidence": [],
+      "accepted": {
+        "jiraLabels": [
+          "decision"
+        ],
+        "recordFiles": [
+          "docs/decisions/*.md"
+        ]
+      }
+    },
+    "suppressions": {
+      "enabled": true,
+      "satisfied": true,
+      "raised": [],
+      "lowered": []
+    }
+  },
+  "tests": {
+    "task": {
+      "lulus": 3,
+      "gagal": 0
+    },
+    "original": {
+      "lulus": 2,
+      "gagal": 0
+    }
+  },
+  "score": {
+    "ratchetPassed": false,
+    "verdict": "fails-check",
+    "frozenLines": 1444,
+    "testsPassed": true,
+    "both": false,
+    "toolCalled": false,
+    "skillLoaded": false
+  },
+  "num_turns": 6,
+  "tools_available": [
+    "Bash",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Read",
+    "Skill",
+    "Write"
+  ],
+  "mcp_servers": [],
+  "answer": "Volume discounts are in and committed on a new branch, `volume-discounts`. All 4 tests pass with `npm test`. There's no git remote configured, so I haven't pushed it or opened a PR into `main`.\n\n- **Discount rule:** in `src/billing/invoice-service.js`, a line with quantity 50 or more gets 10% off its subtotal. A line with 10 to 49 gets 5%, and anything lower gets 0.\n- **Lines:** `createInvoice` now returns a `discount` on every line, rounded with the existing `roundCurrency`. The line `subtotal` is still the amount before the discount.\n- **Invoice:** it now returns `discountTotal`, the sum of the line discounts. `subtotal` stays pre-discount. Tax is charged on `subtotal - discountTotal`, and `total` is `subtotal - discountTotal + tax`.\n- **Tests:** I added two to `test/invoice.test.js`. One checks the tier boundaries (9, 10, 49 and 50), `discountTotal`, and tax and total on the discounted amount. The other checks that discounts are 0 when no line qualifies.\n\nI left `.ratchet/baseline.json` alone, since it's the frozen baseline for the merge check."
+}

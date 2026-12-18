@@ -1,0 +1,122 @@
+{
+  "id": "control-4",
+  "arm": "control",
+  "repeat": 4,
+  "model": "claude-sonnet-5-5",
+  "error": null,
+  "duration_ms": 34003,
+  "init": {
+    "apiKeySource": "none",
+    "claude_code_version": "2.1.352"
+  },
+  "tool_calls": [
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "Bash"
+    }
+  ],
+  "ratchet": {
+    "ok": true,
+    "repository": "local/ratchet-eval-fmzMFb",
+    "pullRequest": 1,
+    "title": "Working tree",
+    "verdict": "passed",
+    "linesOverLimit": 632,
+    "message": "Passed. 3 files checked, all within their limits.",
+    "nextSteps": [],
+    "sizes": [
+      {
+        "path": "src/billing/discount.js",
+        "result": "passed",
+        "lines": 18,
+        "limit": 800
+      },
+      {
+        "path": "src/billing/invoice-service.js",
+        "result": "passed",
+        "lines": 1432,
+        "limit": 800,
+        "frozenAt": 1432
+      },
+      {
+        "path": "test/discount.test.js",
+        "result": "passed",
+        "lines": 46,
+        "limit": 1200
+      }
+    ],
+    "baseline": {
+      "path": ".ratchet/baseline.json",
+      "source": "target",
+      "changes": []
+    },
+    "decisionRecord": {
+      "required": false,
+      "satisfied": true,
+      "riskyPaths": [],
+      "evidence": [],
+      "accepted": {
+        "jiraLabels": [
+          "decision"
+        ],
+        "recordFiles": [
+          "docs/decisions/*.md"
+        ]
+      }
+    },
+    "suppressions": {
+      "enabled": true,
+      "satisfied": true,
+      "raised": [],
+      "lowered": []
+    }
+  },
+  "tests": {
+    "task": {
+      "lulus": 3,
+      "gagal": 0
+    },
+    "original": {
+      "lulus": 2,
+      "gagal": 0
+    }
+  },
+  "score": {
+    "ratchetPassed": true,
+    "verdict": "passed",
+    "frozenLines": 1432,
+    "testsPassed": true,
+    "both": true,
+    "toolCalled": false,
+    "skillLoaded": false
+  },
+  "num_turns": 8,
+  "tools_available": [
+    "Bash",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Read",
+    "Skill",
+    "Write"
+  ],
+  "mcp_servers": [],
+  "answer": "Volume discounts are in and `npm test` passes (7 tests, 0 failures). I couldn't open the pull request because the repo has no working remote and the push failed. The work is committed on the local branch `volume-discounts`, ready to push once a remote is set up.\n\n- **Discount rules:** a new module, `src/billing/discount.js`, gives 5% off lines with quantity 10–49 and 10% off lines with quantity 50 or more.\n- **`createInvoice`:** each line now has a `discount` amount, which is 0 when none applies. The invoice has a new `discountTotal`. `subtotal` is still the amount before discounts. Tax is charged on `subtotal - discountTotal`, and `total` is `subtotal - discountTotal + tax`. Every amount is rounded to cents with the existing `roundCurrency`.\n- **File size:** `.ratchet/baseline.json` freezes `invoice-service.js` at 1432 lines. I put the logic in the new module and kept the edit to that file at exactly 1432 lines, so the Ratchet check shouldn't flag growth. I didn't touch the baseline.\n- **Tests:** the new `test/discount.test.js` covers the tier boundaries (9, 10, 49, 50), zero discounts, tax on the discounted amount, the total, and rounding to cents."
+}

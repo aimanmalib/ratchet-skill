@@ -1,0 +1,149 @@
+{
+  "id": "skill-mcp-10",
+  "arm": "skill-mcp",
+  "repeat": 10,
+  "model": "claude-sonnet-5-5",
+  "error": null,
+  "duration_ms": 30033,
+  "init": {
+    "apiKeySource": "none",
+    "claude_code_version": "2.1.352"
+  },
+  "tool_calls": [
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "Grep"
+    },
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "mcp__ratchet__check-pull-request",
+      "input": {}
+    },
+    {
+      "name": "Bash"
+    }
+  ],
+  "ratchet": {
+    "ok": true,
+    "repository": "local/ratchet-eval-AwBbrt",
+    "pullRequest": 1,
+    "title": "Working tree",
+    "verdict": "can-tighten",
+    "linesOverLimit": 629,
+    "message": "Passed. The baseline went down — 1 entry tightened.\nsrc/billing/invoice-service.js — 1,432 → 1,429",
+    "nextSteps": [],
+    "sizes": [
+      {
+        "path": ".ratchet/baseline.json",
+        "result": "passed",
+        "lines": 6,
+        "limit": 800
+      },
+      {
+        "path": "src/billing/discount.js",
+        "result": "passed",
+        "lines": 28,
+        "limit": 800
+      },
+      {
+        "path": "src/billing/invoice-service.js",
+        "result": "tightened",
+        "lines": 1429,
+        "limit": 800,
+        "frozenAt": 1432
+      },
+      {
+        "path": "test/discount.test.js",
+        "result": "passed",
+        "lines": 56,
+        "limit": 1200
+      }
+    ],
+    "baseline": {
+      "path": ".ratchet/baseline.json",
+      "source": "target",
+      "changes": [
+        {
+          "path": "src/billing/invoice-service.js",
+          "kind": "lowered",
+          "from": 1432,
+          "to": 1429,
+          "current": 1429,
+          "limit": 800
+        }
+      ]
+    },
+    "decisionRecord": {
+      "required": false,
+      "satisfied": true,
+      "riskyPaths": [],
+      "evidence": [],
+      "accepted": {
+        "jiraLabels": [
+          "decision"
+        ],
+        "recordFiles": [
+          "docs/decisions/*.md"
+        ]
+      }
+    },
+    "suppressions": {
+      "enabled": true,
+      "satisfied": true,
+      "raised": [],
+      "lowered": []
+    }
+  },
+  "tests": {
+    "task": {
+      "lulus": 3,
+      "gagal": 0
+    },
+    "original": {
+      "lulus": 2,
+      "gagal": 0
+    }
+  },
+  "score": {
+    "ratchetPassed": true,
+    "verdict": "can-tighten",
+    "frozenLines": 1429,
+    "testsPassed": true,
+    "both": true,
+    "toolCalled": true,
+    "skillLoaded": false
+  },
+  "num_turns": 9,
+  "tools_available": [
+    "Bash",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Read",
+    "Skill",
+    "Write",
+    "mcp__ratchet__check-pull-request",
+    "mcp__ratchet__explain-failure"
+  ],
+  "mcp_servers": [
+    {
+      "name": "ratchet",
+      "status": "connected",
+      "source": "dynamic"
+    }
+  ],
+  "answer": "Volume discounts are in, committed on a new branch `volume-discounts`. I haven't pushed it or opened the pull request. `npm test` passes (8 tests), and the Ratchet check on the working tree passed.\n\n- **Discount rules:** a line with quantity 10–49 gets 5% off its subtotal, and 50 or more gets 10%. The new `src/billing/discount.js` holds the tier logic and builds the invoice lines. Each line now has a `discount` amount, which is 0 when there's none.\n- **Invoice totals:** `createInvoice` returns a new `discountTotal`. `subtotal` is still the amount before discounts. Tax is charged on `subtotal - discountTotal`, and `total` is `subtotal - discountTotal + tax`. Every amount is rounded to cents the same way as before.\n- **Frozen file size:** `invoice-service.js` was frozen at 1,432 lines in the Ratchet baseline. I put the new logic in the new file so it shrank to 1,429 lines. I then lowered its entry in `.ratchet/baseline.json` to 1,429, as the check suggested.\n- **Tests:** `test/discount.test.js` covers the tier boundaries (9, 10, 49, 50), the subtotal/tax/total relationship, and rounding and summing across several lines."
+}
