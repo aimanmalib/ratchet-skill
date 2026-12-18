@@ -65,7 +65,7 @@ Every result names the file and the smallest change that would pass. In the demo
 
 | Server | Tools |
 |---|---|
-| Ratchet for Jira | `issue-status`, `check-pull-request`, `explain-failure`, `draft-decision-record` |
+| Ratchet for Jira | `issue-status`, `check-pull-request`, `explain-failure`, `room-to-grow`, `draft-decision-record` |
 | Ratchet (Bitbucket) | `check-pull-request`, `explain-failure`, `read-baseline`, `draft-decision-record` |
 
 The tools use the same rule engine as the merge check, so an agent gets the numbers a reviewer sees. All of them are read-only.
@@ -86,7 +86,8 @@ merge check, connect Jira and call the tools from an MCP client.
 On a second Bitbucket workspace installed from the sharing links, nine timed runs of the demo gave the three expected results
 every time, 9.9 to 11 seconds from the click to the last verdict. On 14 December 2026 MCP Inspector, an outside client, signed in
 through the Atlassian consent screen and called `issue-status` (3.6 seconds) and `draft-decision-record` (2.4 seconds) on the
-production Ratchet for Jira app.
+production Ratchet for Jira app. On 18 December 2026 it also ran `check-pull-request`, `explain-failure` and `room-to-grow` on
+pull request 1 of the demo, 4 to 7 seconds each, and a coding agent with this skill used them to propose how to split the frozen file.
 
 The engine was also replayed on the last 200 merged microsoft/vscode pull requests with the default rules, unchanged: 134
 would fail, 7 could tighten a limit and 59 pass. Method, limits and every row: [`REPLAY.md`](REPLAY.md).

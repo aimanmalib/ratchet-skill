@@ -30,6 +30,7 @@ What the runs show (read from the run files on 18 December 2026):
 - The task tests passed in all 24 runs, so keeping the file from growing did not cost the feature.
 - No run opened the skill with the Skill tool. The agents saw its one-line description and the tool descriptions and called the
   tools directly, so this result is about the MCP tools; the body of `SKILL.md` was not exercised.
+  The `room-to-grow` lines were added to `SKILL.md` after these runs; the local server does not have that tool.
 <!-- reading:end -->
 
 ## Method

@@ -47,8 +47,8 @@ can watch the real merge check run (about 3 minutes).
    MCP Inspector). In admin.atlassian.com open your site, **Site settings**, **Connected apps**, then **Ratchet for Jira**, and
    under Tools press **Enable tools**. In the client add a streamable HTTP server at
    `https://mcp.atlassian.com/forge/b44d24cf-c7aa-4296-b83d-a2df5453a6c8`, connect, and accept the Atlassian consent screen for
-   your site. The client lists four read-only tools: `issue-status`, `check-pull-request`, `explain-failure` and
-   `draft-decision-record`. Call `issue-status` with the
+   your site. The client lists five read-only tools: `issue-status`, `check-pull-request`, `explain-failure`,
+   `room-to-grow` and `draft-decision-record`. Call `issue-status` with the
    issue key from step 7: it returns pull request 2 of `ratchet-demo` as passed, with the same message as the panel. Call
    `draft-decision-record` with a title, a background and a decision: it returns a Markdown decision record and the path to
    commit it at, and writes nothing. Each call took 2 to 4 seconds in my test.
