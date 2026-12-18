@@ -33,8 +33,7 @@ You need a Bitbucket Cloud **team** workspace where you are an admin. Forge apps
    it says "The connection works." Create an issue with the label `decision` and add its key to the description of
    "DEMO-7 Index invoices by tax region". Open the issue, then **View app actions** and **Ratchet**, and press **Run checks**
    on the demo page. About 10 seconds later that pull request passes with "Decision record:" and the issue key, and the
-   Jira panel lists it as Passed. If pull request 2 still shows the old result, press **Run checks** once more. The first
-   check after connecting can run before Jira has sent the labels.
+   Jira panel lists it as Passed.
 7. **Optional: ask from an MCP client** (about 3 minutes; needs step 6 and an MCP client that supports OAuth, for example
    MCP Inspector). In admin.atlassian.com open your site, **Site settings**, **Connected apps**, then **Ratchet for Jira**, and
    under Tools press **Enable tools**. In the client add a streamable HTTP server at
