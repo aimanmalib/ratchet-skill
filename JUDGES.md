@@ -64,7 +64,9 @@ Uninstall the demo helper. It is the only part that can write to a repository. R
   to the demo helper.
 - **Create demo repository** stops with a message: a repository named `ratchet-demo` already exists in the workspace. Rename or
   delete it, or use another workspace.
-- Pull request 2 still fails after you connect Jira in step 6: press **Run checks** once more.
+- Pull request 2 still fails after you connect Jira in step 6: in Jira open **Settings**, **Apps**, then **Ratchet connection**
+  and press **Test connection**. Then check that the issue carries the label `decision` and that its key is in the description
+  of "DEMO-7 Index invoices by tax region".
 - `issue-status` answers "Ratchet for Jira is not connected to Ratchet for Bitbucket yet.": finish the connection in step 6
   first.
 - The merge check does not appear under **Add check**: **Custom merge checks** must be enabled for the workspace first (step 4).
