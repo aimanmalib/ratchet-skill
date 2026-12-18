@@ -88,6 +88,9 @@ every time, 9.9 to 11 seconds from the click to the last verdict. On 14 December
 through the Atlassian consent screen and called `issue-status` (3.6 seconds) and `draft-decision-record` (2.4 seconds) on the
 production Ratchet for Jira app.
 
+The engine was also replayed on the last 200 merged microsoft/vscode pull requests with the default rules, unchanged: 134
+would fail, 7 could tighten a limit and 59 pass. Method, limits and every row: [`REPLAY.md`](REPLAY.md).
+
 ## Limits
 
 - On Bitbucket Free and Standard a failed custom merge check shows as a warning. Only Premium can make it Required and block

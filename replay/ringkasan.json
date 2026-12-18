@@ -1,0 +1,23 @@
+{
+  "jumlah": 200,
+  "gagal": 134,
+  "ketat": 7,
+  "lulus": 59,
+  "medianLebih": 31.5,
+  "julat": {
+    "dari": "d7885d3da4a36d9ce6e51a1ee2d4710883450396",
+    "ke": "153d1042f5ff13e21abc0646696704c240201fff",
+    "sebelum": "2026-12-01T00:00:00Z",
+    "cawangan": "main"
+  },
+  "abaikan": [
+    "**/node_modules/**",
+    "**/vendor/**",
+    "**/{dist,build,out,coverage}/**",
+    "**/*.min.*",
+    "**/*.{lock,snap,map}",
+    "**/{package-lock,npm-shrinkwrap}.json",
+    "**/pnpm-lock.yaml",
+    "**/*.{png,jpg,jpeg,gif,webp,ico,svg,pdf,zip,woff,woff2}"
+  ]
+}
