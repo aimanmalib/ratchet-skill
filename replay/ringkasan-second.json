@@ -1,0 +1,40 @@
+{
+  "peraturan": "REPLAY.md#second-replay-pre-registered-rule",
+  "komit_peraturan": "b5b409f",
+  "repo": {
+    "morluto/rea": {
+      "jumlah": 200,
+      "gagal": 96,
+      "ketat": 6,
+      "lulus": 98,
+      "medianLebih": 20,
+      "julat": {
+        "dari": "1c9415da3bc1bc8b1266da5b62c33d3e7a69e775",
+        "ke": "87dcb534ba4f684c98a93333a4388e849a66025e",
+        "sebelum": "2026-12-01T00:00:00Z",
+        "cawangan": "main"
+      },
+      "kepala_klon": "3928593e58402245c76d4f3a93696e34efc2801f"
+    },
+    "huggingface/transformers": {
+      "jumlah": 200,
+      "gagal": 101,
+      "ketat": 14,
+      "lulus": 85,
+      "medianLebih": 9,
+      "julat": {
+        "dari": "5e9b0c141adf2e641002a8817cad013d6bce5090",
+        "ke": "6e8080971c92aad57e61a62c4e684f7d7d3ab27f",
+        "sebelum": "2026-12-01T00:00:00Z",
+        "cawangan": "main"
+      },
+      "kepala_klon": "71c2a8c1ddbffc2890ce51e6bc019d86a9d6f405"
+    }
+  },
+  "gabungan": {
+    "jumlah": 400,
+    "gagal": 197,
+    "ketat": 20,
+    "lulus": 183
+  }
+}
