@@ -135,3 +135,39 @@ Summary: [`ringkasan-second.json`](replay/ringkasan-second.json). Clone heads: `
   merged 4,397 pull requests in November), so 200 pull requests cover under three days of `morluto/rea` (28 to 30 November) and
   about ten days of `transformers` (20 to 30 November).
 - Condition 3 (contributors) did not filter much for large projects, for the API reason noted above.
+
+## Where the failures come from
+
+The `file` column of each replay CSV names the deciding file of a failing pull request (the file that went furthest over
+its limit). Counting that column, with no new run and no network call, shows that the failures do not spread evenly over
+a codebase. A small number of files that are already too big keep being touched.
+
+| Repository | Failing pull requests | Distinct deciding files | Covered by the top 10 files | Files in more than one failure (pull requests) |
+|---|---:|---:|---:|---|
+| `microsoft/vscode` | 134 | 76 | 57 | 21 (79) |
+| `morluto/rea` | 96 | 65 | 32 | 19 (50) |
+| `huggingface/transformers` | 101 | 57 | 46 | 18 (62) |
+
+Failing pull requests by kind of deciding file:
+
+| Repository | Test | Docs | Source and config |
+|---|---:|---:|---:|
+| `microsoft/vscode` | 90 | 0 | 44 |
+| `morluto/rea` | 27 | 15 | 54 |
+| `huggingface/transformers` | 38 | 0 | 63 |
+
+- **vscode.** The most frequent deciding file is a test file, `sessionsList.test.ts`, in 11 failing pull requests; two
+  more test files follow with 10 each. All of the top five are test files.
+- **morluto/rea.** The most frequent is a Markdown page, `docs/getting-started/installation.md`, in 6.
+- **transformers.** The most frequent is `tests/test_modeling_common.py`, in 8, then a CI workflow file in 7.
+
+For a team this means the first weeks of Ratchet are mostly about a short list of files. Splitting the ten most touched
+files would have cleared between a third (rea) and nearly half (transformers) of the failures in these samples.
+
+**Kind classifier** (chosen for this count, it mirrors the size classes in the default rules): a file is *test* when its
+name contains `.test.` or `.spec.` or a directory on its path is `test`, `tests` or `__tests__`; *docs* when its extension
+is `md`, `mdx`, `rst` or `adoc` and it is not a test; everything else is *source and config* (this includes CI workflow
+YAML). Ties in the top 10 are broken by path, so the list is stable.
+
+Counts: [`replay/punca.json`](replay/punca.json), made by a small standard library Python script in the app repository
+from the three CSVs in `replay/`. Each count can be checked by hand from the `result` and `file` columns.

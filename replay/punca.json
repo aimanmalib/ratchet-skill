@@ -1,0 +1,222 @@
+{
+  "classifier": {
+    "test": "basename has .test. or .spec., or a test/tests/__tests__ directory",
+    "docs": "extension md, mdx, rst, adoc",
+    "source": "everything else"
+  },
+  "repositories": {
+    "vscode": {
+      "failing_prs": 134,
+      "failing_prs_without_file": 0,
+      "distinct_files": 76,
+      "top10_prs": 57,
+      "top10": [
+        {
+          "file": "src/vs/sessions/contrib/sessions/test/browser/sessionsList.test.ts",
+          "prs": 11,
+          "kind": "test"
+        },
+        {
+          "file": "src/vs/platform/agentHost/test/node/agentService.test.ts",
+          "prs": 10,
+          "kind": "test"
+        },
+        {
+          "file": "src/vs/sessions/contrib/providers/agentHost/test/browser/localAgentHostSessionsProvider.test.ts",
+          "prs": 10,
+          "kind": "test"
+        },
+        {
+          "file": "src/vs/workbench/contrib/chat/test/browser/agentSessions/agentHostChatContribution.test.ts",
+          "prs": 7,
+          "kind": "test"
+        },
+        {
+          "file": "src/vs/platform/agentHost/test/node/devContainerAgentHostService.test.ts",
+          "prs": 5,
+          "kind": "test"
+        },
+        {
+          "file": "src/vs/platform/agentHost/test/node/copilotSessionLauncher.test.ts",
+          "prs": 3,
+          "kind": "test"
+        },
+        {
+          "file": "src/vs/platform/agentHost/test/node/protocolServerHandler.test.ts",
+          "prs": 3,
+          "kind": "test"
+        },
+        {
+          "file": "src/vs/sessions/contrib/chat/test/browser/sessionWorkspacePicker.test.ts",
+          "prs": 3,
+          "kind": "test"
+        },
+        {
+          "file": "src/vs/workbench/contrib/modernUI/test/browser/modernUI.contribution.test.ts",
+          "prs": 3,
+          "kind": "test"
+        },
+        {
+          "file": "extensions/git/src/repository.ts",
+          "prs": 2,
+          "kind": "source"
+        }
+      ],
+      "repeat_files": 21,
+      "repeat_prs": 79,
+      "by_kind_prs": {
+        "test": 90,
+        "docs": 0,
+        "source": 44
+      },
+      "by_kind_files": {
+        "test": 36,
+        "docs": 0,
+        "source": 40
+      },
+      "csv": "replay/replay.csv"
+    },
+    "morluto/rea": {
+      "failing_prs": 96,
+      "failing_prs_without_file": 0,
+      "distinct_files": 65,
+      "top10_prs": 32,
+      "top10": [
+        {
+          "file": "docs/getting-started/installation.md",
+          "prs": 6,
+          "kind": "docs"
+        },
+        {
+          "file": ".github/workflows/ci.yml",
+          "prs": 4,
+          "kind": "source"
+        },
+        {
+          "file": "src/application/SupportedClients.ts",
+          "prs": 4,
+          "kind": "source"
+        },
+        {
+          "file": "tests/boundary/filesystem/clientLifecycle.test.ts",
+          "prs": 4,
+          "kind": "test"
+        },
+        {
+          "file": "docs/reference/mcp-contracts.md",
+          "prs": 3,
+          "kind": "docs"
+        },
+        {
+          "file": "src/domain/javascript/javascriptSemanticMemberMutations.ts",
+          "prs": 3,
+          "kind": "source"
+        },
+        {
+          "file": "docs/development/testing.md",
+          "prs": 2,
+          "kind": "docs"
+        },
+        {
+          "file": "docs/getting-started/cli.md",
+          "prs": 2,
+          "kind": "docs"
+        },
+        {
+          "file": "docs/guides/native/native-investigation.md",
+          "prs": 2,
+          "kind": "docs"
+        },
+        {
+          "file": "src/application/BinaryTargetResolver.ts",
+          "prs": 2,
+          "kind": "source"
+        }
+      ],
+      "repeat_files": 19,
+      "repeat_prs": 50,
+      "by_kind_prs": {
+        "test": 27,
+        "docs": 15,
+        "source": 54
+      },
+      "by_kind_files": {
+        "test": 20,
+        "docs": 5,
+        "source": 40
+      },
+      "csv": "replay/morluto-rea.csv"
+    },
+    "huggingface/transformers": {
+      "failing_prs": 101,
+      "failing_prs_without_file": 0,
+      "distinct_files": 57,
+      "top10_prs": 46,
+      "top10": [
+        {
+          "file": "tests/test_modeling_common.py",
+          "prs": 8,
+          "kind": "test"
+        },
+        {
+          "file": ".github/workflows/vllm-ci-caller.yml",
+          "prs": 7,
+          "kind": "source"
+        },
+        {
+          "file": "src/transformers/processing_utils.py",
+          "prs": 5,
+          "kind": "source"
+        },
+        {
+          "file": "tests/generation/test_continuous_batching.py",
+          "prs": 5,
+          "kind": "test"
+        },
+        {
+          "file": "src/transformers/conversion_mapping.py",
+          "prs": 4,
+          "kind": "source"
+        },
+        {
+          "file": "src/transformers/generation/utils.py",
+          "prs": 4,
+          "kind": "source"
+        },
+        {
+          "file": "tests/generation/test_utils.py",
+          "prs": 4,
+          "kind": "test"
+        },
+        {
+          "file": "src/transformers/integrations/hub_kernels.py",
+          "prs": 3,
+          "kind": "source"
+        },
+        {
+          "file": "tests/test_processing_common.py",
+          "prs": 3,
+          "kind": "test"
+        },
+        {
+          "file": "tests/utils/test_cache_utils.py",
+          "prs": 3,
+          "kind": "test"
+        }
+      ],
+      "repeat_files": 18,
+      "repeat_prs": 62,
+      "by_kind_prs": {
+        "test": 38,
+        "docs": 0,
+        "source": 63
+      },
+      "by_kind_files": {
+        "test": 18,
+        "docs": 0,
+        "source": 39
+      },
+      "csv": "replay/huggingface-transformers.csv"
+    }
+  }
+}
