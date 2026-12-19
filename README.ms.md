@@ -47,9 +47,9 @@ Sembilan larian demo bermasa pada ruang kerja Bitbucket kedua memberi tiga keput
 dari klik hingga keputusan terakhir. Pada 14 Disember 2026 klien luar MCP Inspector memanggil `issue-status` dan
 `draft-decision-record` pada app Ratchet for Jira production.
 
-Ejen pengekodan (Claude Code) diberi permintaan ciri atas fail yang dibekukan pada 1,432 baris, tanpa menyebut saiz: 12 kali dengan
-skil ini dan pelayan MCP Ratchet setempat, 12 kali tanpanya. Dengan alat itu, kesemua 12 perubahan lulus semakan merge; tanpanya
-8 daripada 12, dan 4 lagi membesarkan fail itu. Ujian ciri lulus dalam kesemua 24 larian. Kaedah, had dan setiap larian:
+Ejen pengekodan (Claude Code) diberi permintaan ciri atas fail yang dibekukan pada 1,432 baris, tanpa menyebut saiz: 24 kali dengan
+skil ini dan pelayan MCP Ratchet setempat, 24 kali tanpanya, dalam dua kelompok. Dengan alat itu, kesemua 24 perubahan lulus
+semakan merge; tanpanya 18 daripada 24, dan 6 lagi membesarkan fail itu. Ujian ciri lulus dalam kesemua 48 larian. Kaedah, had dan setiap larian:
 [`AGENT-EVAL.md`](AGENT-EVAL.md) (Inggeris).
 
 ## Had

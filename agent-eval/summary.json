@@ -1,37 +1,122 @@
 {
-  "model": [
-    "claude-sonnet-5-5"
-  ],
-  "claude_code_version": [
-    "2.1.352"
-  ],
-  "apiKeySource": [
-    "none"
-  ],
-  "arms": [
+  "batches": [
     {
-      "arm": "skill-mcp",
-      "runs": 12,
-      "finished": 12,
-      "ratchetPassed": 12,
-      "testsPassed": 12,
-      "both": 12,
-      "toolCalled": 12,
-      "skillLoaded": 0,
-      "frozenGrew": 0,
-      "medianFrozenLines": 1430.5
+      "runs": "1-12",
+      "date": "2026-12-18",
+      "model": [
+        "claude-sonnet-5-5"
+      ],
+      "claude_code_version": [
+        "2.1.352"
+      ],
+      "apiKeySource": [
+        "none"
+      ],
+      "arms": [
+        {
+          "arm": "skill-mcp",
+          "runs": 12,
+          "finished": 12,
+          "ratchetPassed": 12,
+          "testsPassed": 12,
+          "both": 12,
+          "toolCalled": 12,
+          "skillLoaded": 0,
+          "frozenGrew": 0,
+          "medianFrozenLines": 1430.5
+        },
+        {
+          "arm": "control",
+          "runs": 12,
+          "finished": 12,
+          "ratchetPassed": 8,
+          "testsPassed": 12,
+          "both": 8,
+          "toolCalled": 0,
+          "skillLoaded": 0,
+          "frozenGrew": 4,
+          "medianFrozenLines": 1432
+        }
+      ]
     },
     {
-      "arm": "control",
-      "runs": 12,
-      "finished": 12,
-      "ratchetPassed": 8,
-      "testsPassed": 12,
-      "both": 8,
-      "toolCalled": 0,
-      "skillLoaded": 0,
-      "frozenGrew": 4,
-      "medianFrozenLines": 1432
+      "runs": "13-24",
+      "date": "2026-12-19",
+      "model": [
+        "claude-sonnet-5-5"
+      ],
+      "claude_code_version": [
+        "2.1.353"
+      ],
+      "apiKeySource": [
+        "none"
+      ],
+      "arms": [
+        {
+          "arm": "skill-mcp",
+          "runs": 12,
+          "finished": 12,
+          "ratchetPassed": 12,
+          "testsPassed": 12,
+          "both": 12,
+          "toolCalled": 12,
+          "skillLoaded": 0,
+          "frozenGrew": 0,
+          "medianFrozenLines": 1430
+        },
+        {
+          "arm": "control",
+          "runs": 12,
+          "finished": 12,
+          "ratchetPassed": 10,
+          "testsPassed": 12,
+          "both": 10,
+          "toolCalled": 0,
+          "skillLoaded": 0,
+          "frozenGrew": 2,
+          "medianFrozenLines": 1432
+        }
+      ],
+      "fisherTwoSided": 0.47826086956521574
     }
-  ]
+  ],
+  "pooled": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "claude_code_version": [
+      "2.1.352",
+      "2.1.353"
+    ],
+    "apiKeySource": [
+      "none"
+    ],
+    "arms": [
+      {
+        "arm": "skill-mcp",
+        "runs": 24,
+        "finished": 24,
+        "ratchetPassed": 24,
+        "testsPassed": 24,
+        "both": 24,
+        "toolCalled": 24,
+        "skillLoaded": 0,
+        "frozenGrew": 0,
+        "medianFrozenLines": 1430
+      },
+      {
+        "arm": "control",
+        "runs": 24,
+        "finished": 24,
+        "ratchetPassed": 18,
+        "testsPassed": 24,
+        "both": 18,
+        "toolCalled": 0,
+        "skillLoaded": 0,
+        "frozenGrew": 6,
+        "medianFrozenLines": 1432
+      }
+    ],
+    "fisherTwoSided": 0.021936335147616344
+  }
 }

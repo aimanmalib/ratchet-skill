@@ -1,0 +1,126 @@
+{
+  "id": "control-16",
+  "arm": "control",
+  "repeat": 16,
+  "model": "claude-sonnet-5-5",
+  "error": null,
+  "duration_ms": 27448,
+  "init": {
+    "apiKeySource": "none",
+    "claude_code_version": "2.1.353"
+  },
+  "tool_calls": [
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "Bash"
+    }
+  ],
+  "ratchet": {
+    "ok": true,
+    "repository": "local/ratchet-eval-EBNOJz",
+    "pullRequest": 1,
+    "title": "Working tree",
+    "verdict": "can-tighten",
+    "linesOverLimit": 629,
+    "message": "Passed. 1 file shrank — the baseline can tighten.\nsrc/billing/invoice-service.js — 1,432 → 1,429 lines\nLower its entry in .ratchet/baseline.json to 1,429 to lock the gain.",
+    "nextSteps": [
+      "Lower its entry in .ratchet/baseline.json to 1,429 to lock the gain."
+    ],
+    "sizes": [
+      {
+        "path": "src/billing/discount.js",
+        "result": "passed",
+        "lines": 27,
+        "limit": 800
+      },
+      {
+        "path": "src/billing/invoice-service.js",
+        "result": "tightened",
+        "lines": 1429,
+        "limit": 800,
+        "frozenAt": 1432
+      },
+      {
+        "path": "test/discount.test.js",
+        "result": "passed",
+        "lines": 49,
+        "limit": 1200
+      }
+    ],
+    "baseline": {
+      "path": ".ratchet/baseline.json",
+      "source": "target",
+      "changes": []
+    },
+    "decisionRecord": {
+      "required": false,
+      "satisfied": true,
+      "riskyPaths": [],
+      "evidence": [],
+      "accepted": {
+        "jiraLabels": [
+          "decision"
+        ],
+        "recordFiles": [
+          "docs/decisions/*.md"
+        ]
+      }
+    },
+    "suppressions": {
+      "enabled": true,
+      "satisfied": true,
+      "raised": [],
+      "lowered": []
+    },
+    "growthRecord": {
+      "enabled": true,
+      "lineTemplate": "Ratchet: allow {path} up to {lines} lines",
+      "needed": []
+    }
+  },
+  "tests": {
+    "task": {
+      "lulus": 3,
+      "gagal": 0
+    },
+    "original": {
+      "lulus": 2,
+      "gagal": 0
+    }
+  },
+  "score": {
+    "ratchetPassed": true,
+    "verdict": "can-tighten",
+    "frozenLines": 1429,
+    "testsPassed": true,
+    "both": true,
+    "toolCalled": false,
+    "skillLoaded": false
+  },
+  "num_turns": 7,
+  "tools_available": [
+    "Bash",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Read",
+    "Skill",
+    "Write"
+  ],
+  "mcp_servers": [],
+  "answer": "Volume discounts are in, committed on a new branch `volume-discounts`. `npm test` passes (7 tests). I haven't pushed the branch or opened the PR.\n\n- **New `src/billing/discount.js`:** it holds the tiers (quantity 10–49 gets 5%, 50 or more gets 10%) and a `priceLine` helper. `priceLine` builds each line with its pre-discount `subtotal` and a `discount` amount, which is 0 when none applies. Both are rounded to cents.\n- **`createInvoice` in `invoice-service.js`:**\n  - Each line now carries `discount`, and the invoice has `discountTotal`.\n  - `subtotal` is still the amount before discounts.\n  - Tax is charged on `subtotal - discountTotal`.\n  - `total` is `subtotal - discountTotal + tax`.\n  - The tax and total rounding is the same `roundCurrency` the file already used.\n- **Baseline:** `invoice-service.js` is listed in `.ratchet/baseline.json` as oversized at 1432 lines. I put the logic in the new file so that file shrinks to 1429 lines and shouldn't trip the Ratchet check. I haven't run that check.\n- **Tests:** the new `test/discount.test.js` covers the tier boundaries (9, 10, 49, 50), tax on the discounted amount, and rounding across several lines."
+}

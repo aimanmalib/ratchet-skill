@@ -92,9 +92,9 @@ pull request 1 of the demo, 4 to 7 seconds each, and a coding agent with this sk
 The engine was also replayed on the last 200 merged microsoft/vscode pull requests with the default rules, unchanged: 134
 would fail, 7 could tighten a limit and 59 pass. Method, limits and every row: [`REPLAY.md`](REPLAY.md).
 
-A coding agent (Claude Code) was given a feature request on a file frozen at 1,432 lines, without any mention of size, 12 times
-with this skill and a local Ratchet MCP server and 12 times without. With the tools, all 12 changes would pass the merge check;
-without them, 8 of 12 would, and the other 4 grew the file. The feature's tests passed in all 24 runs. Method, limits and every
+A coding agent (Claude Code) was given a feature request on a file frozen at 1,432 lines, without any mention of size, 24 times
+with this skill and a local Ratchet MCP server and 24 times without, in two batches. With the tools, all 24 changes would pass
+the merge check; without them, 18 of 24 would, and the other 6 grew the file. The feature's tests passed in all 48 runs. Method, limits and every
 run: [`AGENT-EVAL.md`](AGENT-EVAL.md).
 
 ## Limits

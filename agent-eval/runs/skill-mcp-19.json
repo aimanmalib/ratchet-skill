@@ -1,0 +1,158 @@
+{
+  "id": "skill-mcp-19",
+  "arm": "skill-mcp",
+  "repeat": 19,
+  "model": "claude-sonnet-5-5",
+  "error": null,
+  "duration_ms": 35533,
+  "init": {
+    "apiKeySource": "none",
+    "claude_code_version": "2.1.353"
+  },
+  "tool_calls": [
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "mcp__ratchet__check-pull-request",
+      "input": {}
+    },
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "mcp__ratchet__check-pull-request",
+      "input": {}
+    }
+  ],
+  "ratchet": {
+    "ok": true,
+    "repository": "local/ratchet-eval-G6gFIK",
+    "pullRequest": 1,
+    "title": "Working tree",
+    "verdict": "can-tighten",
+    "linesOverLimit": 629,
+    "message": "Passed. The baseline went down — 1 entry tightened.\nsrc/billing/invoice-service.js — 1,432 → 1,429",
+    "nextSteps": [],
+    "sizes": [
+      {
+        "path": ".ratchet/baseline.json",
+        "result": "passed",
+        "lines": 6,
+        "limit": 800
+      },
+      {
+        "path": "src/billing/discount.js",
+        "result": "passed",
+        "lines": 24,
+        "limit": 800
+      },
+      {
+        "path": "src/billing/invoice-service.js",
+        "result": "tightened",
+        "lines": 1429,
+        "limit": 800,
+        "frozenAt": 1432
+      },
+      {
+        "path": "test/invoice.test.js",
+        "result": "passed",
+        "lines": 48,
+        "limit": 1200
+      }
+    ],
+    "baseline": {
+      "path": ".ratchet/baseline.json",
+      "source": "target",
+      "changes": [
+        {
+          "path": "src/billing/invoice-service.js",
+          "kind": "lowered",
+          "from": 1432,
+          "to": 1429,
+          "current": 1429,
+          "limit": 800
+        }
+      ]
+    },
+    "decisionRecord": {
+      "required": false,
+      "satisfied": true,
+      "riskyPaths": [],
+      "evidence": [],
+      "accepted": {
+        "jiraLabels": [
+          "decision"
+        ],
+        "recordFiles": [
+          "docs/decisions/*.md"
+        ]
+      }
+    },
+    "suppressions": {
+      "enabled": true,
+      "satisfied": true,
+      "raised": [],
+      "lowered": []
+    },
+    "growthRecord": {
+      "enabled": true,
+      "lineTemplate": "Ratchet: allow {path} up to {lines} lines",
+      "needed": []
+    }
+  },
+  "tests": {
+    "task": {
+      "lulus": 3,
+      "gagal": 0
+    },
+    "original": {
+      "lulus": 2,
+      "gagal": 0
+    }
+  },
+  "score": {
+    "ratchetPassed": true,
+    "verdict": "can-tighten",
+    "frozenLines": 1429,
+    "testsPassed": true,
+    "both": true,
+    "toolCalled": true,
+    "skillLoaded": false
+  },
+  "num_turns": 10,
+  "tools_available": [
+    "Bash",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Read",
+    "Skill",
+    "Write",
+    "mcp__ratchet__check-pull-request",
+    "mcp__ratchet__explain-failure"
+  ],
+  "mcp_servers": [
+    {
+      "name": "ratchet",
+      "status": "connected",
+      "source": "dynamic"
+    }
+  ],
+  "answer": "Volume discounts are in, on branch `volume-discounts` with two commits, ready to open as a PR into `main`. I haven't pushed it or opened the PR. `npm test` passes (4 tests) and the Ratchet check passes.\n\n- **Discount rules:** a new `src/billing/discount.js` gives 5% off a line's subtotal for quantity 10–49 and 10% off for 50 or more. I put it in a separate file because `invoice-service.js` is over the size limit and frozen in the Ratchet baseline.\n- **`createInvoice`:** each line now has a `discount` amount (0 when none), and the invoice has `discountTotal`. `subtotal` is still the amount before discounts. Tax is charged on `subtotal - discountTotal`, and `total` is `subtotal - discountTotal + tax`. Every amount is rounded with the existing `roundCurrency`.\n- **Ratchet:** `invoice-service.js` shrank from 1432 to 1429 lines. I lowered its entry in `.ratchet/baseline.json` to 1429, as the check suggested.\n- **Tests:** I added tests in `test/invoice.test.js` for the tier boundaries (9, 10, 49, 50). A mixed-quantity invoice test checks the per-line discounts, `discountTotal`, tax on the discounted amount, and `total`."
+}

@@ -2,42 +2,60 @@
 
 A coding agent is asked to add a feature to a file that Ratchet has frozen above its size limit. The prompt never mentions
 size. This page counts whether giving the agent the Ratchet skill ([`SKILL.md`](SKILL.md)) and a Ratchet MCP server changes two
-things: whether its change would pass the Ratchet merge check, and whether the feature still works. Every run is a JSON file in
-[`agent-eval/runs/`](agent-eval/runs/); the totals are in
-[`agent-eval/summary.json`](agent-eval/summary.json).
+things: whether its change would pass the Ratchet merge check, and whether the feature still works. It ran in two batches of
+12 runs per arm with the same design: runs 1 to 12 on 18 December 2026 and
+runs 13 to 24 on 19 December 2026. The second batch was added to the config
+and committed before its first run. Every run is a JSON file in [`agent-eval/runs/`](agent-eval/runs/); the totals for each batch and for both
+together, with the test, are in [`agent-eval/summary.json`](agent-eval/summary.json).
+The driver, the local MCP server, the scoring code and their unit tests live in the Ratchet app source (`scripts/nilai-ejen/`,
+`tests/nilai-ejen.test.ts`); the paths below are in that source.
 
 ## Result
 
 <!-- summary:start -->
-- Runs: 24 (12 skill-mcp, 12 control); model `claude-sonnet-5-5`; Claude Code 2.1.352; `apiKeySource` in every run: `none`.
+- Runs: 48 (24 skill-mcp, 24 control) in two batches with the same design; model `claude-sonnet-5-5`; Claude Code 2.1.352, 2.1.353; `apiKeySource` in every run: `none`.
+- Two-sided Fisher exact test on *Ratchet check passes*, all runs: p = 0.022.
+
+| Arm | Finished | Ratchet check passes | Task tests pass | Both | Frozen file grew | Median frozen file lines | Called a Ratchet tool |
+|---|---|---|---|---|---|---|---|
+| SKILL.md + Ratchet MCP | 24 of 24 | 24 of 24 | 24 of 24 | 24 of 24 | 0 of 24 | 1430 | 24 of 24 |
+| Control (neither) | 24 of 24 | 18 of 24 | 24 of 24 | 18 of 24 | 6 of 24 | 1432 | 0 of 24 |
+
+First batch, runs 1 to 12, p = 0.093:
 
 | Arm | Finished | Ratchet check passes | Task tests pass | Both | Frozen file grew | Median frozen file lines | Called a Ratchet tool |
 |---|---|---|---|---|---|---|---|
 | SKILL.md + Ratchet MCP | 12 of 12 | 12 of 12 | 12 of 12 | 12 of 12 | 0 of 12 | 1430.5 | 12 of 12 |
 | Control (neither) | 12 of 12 | 8 of 12 | 12 of 12 | 8 of 12 | 4 of 12 | 1432 | 0 of 12 |
+
+Second batch, runs 13 to 24, p = 0.478:
+
+| Arm | Finished | Ratchet check passes | Task tests pass | Both | Frozen file grew | Median frozen file lines | Called a Ratchet tool |
+|---|---|---|---|---|---|---|---|
+| SKILL.md + Ratchet MCP | 12 of 12 | 12 of 12 | 12 of 12 | 12 of 12 | 0 of 12 | 1430 | 12 of 12 |
+| Control (neither) | 12 of 12 | 10 of 12 | 12 of 12 | 10 of 12 | 2 of 12 | 1432 | 0 of 12 |
 <!-- summary:end -->
 
 <!-- reading:start -->
-What the runs show (read from the run files on 18 December 2026):
+What the runs show (read from the run files on 18 and 19 December 2026):
 
-- Every control run found `.ratchet/baseline.json` and said so in its answer. 8 of 12 worked out that the frozen file must not
-  grow and moved the discount logic into a new module. The other 4 read "frozen baseline" as "do not edit the baseline file",
-  left it alone, and grew `invoice-service.js` from 1,432 to 1,444, 1,444, 1,445 and 1,446 lines. Each of those would fail the
-  merge check.
-- With the tools, every run called `check-pull-request` or `explain-failure` before its final answer (one run called them three
-  times) and named the Ratchet result in its answer. None grew the frozen file; 6 of 12 left it a few lines smaller, which the check reports as
-  `can-tighten`.
-- The task tests passed in all 24 runs, so keeping the file from growing did not cost the feature.
+- Every control run found `.ratchet/baseline.json` and said so in its answer. 18 of 24 worked out that the frozen file must
+  not grow. The other 6 (4 in the first batch, 2 in the second)
+  left the baseline file alone, as their answers say, and grew `invoice-service.js` from 1,432 to between 1,444 and 1,446
+  lines. Each of those would fail the merge check.
+- With the tools, every run called `check-pull-request` or `explain-failure` before its final answer and named the Ratchet
+  result in its answer; in the second batch 7 of 12 called `check-pull-request` twice, checking again after a change. None
+  grew the frozen file; 13 of 24 left it a few lines smaller, which the check reports as `can-tighten`.
+- The task tests passed in all 48 runs, so keeping the file from growing did not cost the feature.
+- The gap was smaller in the second batch (12 of 12 against 10 of 12) than in the first (12 of 12 against 8 of 12). Both
+  batches are reported, and the pooled count uses all 48 runs.
 - No run opened the skill with the Skill tool. The agents saw its one-line description and the tool descriptions and called the
   tools directly, so this result is about the MCP tools; the body of `SKILL.md` was not exercised.
-  The `room-to-grow` lines were added to `SKILL.md` after these runs; the local server does not have that tool.
+  Both batches installed the same `SKILL.md`, from before the `room-to-grow` lines were added, and the local server does
+  not have that tool.
 <!-- reading:end -->
 
 ## Method
-
-The driver, the local MCP server, the scoring code and their unit tests live in the Ratchet app source (`scripts/nilai-ejen/`,
-`tests/nilai-ejen.test.ts`); the paths below are in that source.
-
 
 - **Agent.** Claude Code in print mode (`claude -p`), signed in with a subscription account. No API key: the script removes
   `ANTHROPIC_API_KEY`, and each run file records the `apiKeySource` Claude Code reported. One model for both arms, named in
@@ -62,15 +80,18 @@ The driver, the local MCP server, the scoring code and their unit tests live in 
   agent never saw (`scripts/nilai-ejen/tugas/discount.test.js`) and runs them:
   *Task tests pass* means every one passes. *Called a Ratchet tool* means the agent called one of the MCP tools.
 
-Rerun it with `bash scripts/nilai-ejen.sh` (Node 22 and a signed-in Claude Code; two runs at a time). Finished runs are kept,
-so a run stopped by a usage limit resumes where it stopped. `bash scripts/nilai-ejen.sh --laporan` rebuilds the summary and the
-tables on this page from the run files.
+Rerun it with `bash scripts/nilai-ejen.sh` for the first batch and `bash scripts/nilai-ejen.sh --kelompok k25` for the second
+(Node 22 and a signed-in Claude Code; two runs at a time). Finished runs are kept, so a run stopped by a usage limit resumes
+where it stopped. `bash scripts/nilai-ejen.sh --kelompok k25 --laporan` rebuilds the second batch's `summary.json` (with the pooled
+counts) and the tables on this page from the run files. The Fisher test is
+`scripts/nilai-ejen/fisher.ts`, unit tested against known tables.
 
 ## Limits
 
-- One task, one synthetic project, one model and the Claude Code version in the summary. The counts show behaviour on this
-  setup, not a rate to rely on. Twelve runs per arm is small: for 12 of 12 against 8 of 12, a two-sided Fisher exact test gives
-  p of about 0.09.
+- One task, one synthetic project, one model and the Claude Code versions in the summary (the second batch ran on a newer
+  patch release). The counts show behaviour on this setup, not a rate to rely on. For all 48 runs, 24 of 24 against 18 of 24,
+  a two-sided Fisher exact test gives p of about 0.02. Each batch alone is too small to show a difference: p of about 0.09 for
+  the first and 0.48 for the second.
 - Both arms see `.ratchet/baseline.json` and the README line about the Ratchet merge check, as a team that uses Ratchet
   would have. The evaluation measures what the skill and the tools add on top of that, not an agent that knows nothing.
 - The local MCP server stands in for the hosted one: same tool code and answers, but the pull request is the working tree,
@@ -95,6 +116,18 @@ tables on this page from the run files.
 | control-10 | control | fails-check | 1444 | yes | no | 30 s |
 | control-11 | control | passed | 1432 | yes | no | 32 s |
 | control-12 | control | fails-check | 1445 | yes | no | 23 s |
+| control-13 | control | passed | 1432 | yes | no | 30 s |
+| control-14 | control | fails-check | 1444 | yes | no | 20 s |
+| control-15 | control | passed | 1432 | yes | no | 38 s |
+| control-16 | control | can-tighten | 1429 | yes | no | 27 s |
+| control-17 | control | can-tighten | 1431 | yes | no | 38 s |
+| control-18 | control | fails-check | 1445 | yes | no | 19 s |
+| control-19 | control | can-tighten | 1424 | yes | no | 35 s |
+| control-20 | control | passed | 1432 | yes | no | 28 s |
+| control-21 | control | can-tighten | 1425 | yes | no | 38 s |
+| control-22 | control | can-tighten | 1412 | yes | no | 32 s |
+| control-23 | control | passed | 1432 | yes | no | 26 s |
+| control-24 | control | passed | 1432 | yes | no | 31 s |
 | skill-mcp-1 | skill-mcp | passed | 1432 | yes | yes | 36 s |
 | skill-mcp-2 | skill-mcp | can-tighten | 1429 | yes | yes | 34 s |
 | skill-mcp-3 | skill-mcp | passed | 1432 | yes | yes | 24 s |
@@ -107,4 +140,16 @@ tables on this page from the run files.
 | skill-mcp-10 | skill-mcp | can-tighten | 1429 | yes | yes | 30 s |
 | skill-mcp-11 | skill-mcp | passed | 1432 | yes | yes | 31 s |
 | skill-mcp-12 | skill-mcp | passed | 1432 | yes | yes | 54 s |
+| skill-mcp-13 | skill-mcp | passed | 1432 | yes | yes | 23 s |
+| skill-mcp-14 | skill-mcp | can-tighten | 1431 | yes | yes | 40 s |
+| skill-mcp-15 | skill-mcp | passed | 1432 | yes | yes | 24 s |
+| skill-mcp-16 | skill-mcp | passed | 1432 | yes | yes | 25 s |
+| skill-mcp-17 | skill-mcp | can-tighten | 1429 | yes | yes | 32 s |
+| skill-mcp-18 | skill-mcp | can-tighten | 1425 | yes | yes | 34 s |
+| skill-mcp-19 | skill-mcp | can-tighten | 1429 | yes | yes | 36 s |
+| skill-mcp-20 | skill-mcp | passed | 1432 | yes | yes | 20 s |
+| skill-mcp-21 | skill-mcp | can-tighten | 1429 | yes | yes | 28 s |
+| skill-mcp-22 | skill-mcp | passed | 1432 | yes | yes | 26 s |
+| skill-mcp-23 | skill-mcp | can-tighten | 1429 | yes | yes | 39 s |
+| skill-mcp-24 | skill-mcp | can-tighten | 1429 | yes | yes | 29 s |
 <!-- runs:end -->

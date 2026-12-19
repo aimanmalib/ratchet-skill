@@ -1,0 +1,152 @@
+{
+  "id": "skill-mcp-21",
+  "arm": "skill-mcp",
+  "repeat": 21,
+  "model": "claude-sonnet-5-5",
+  "error": null,
+  "duration_ms": 27674,
+  "init": {
+    "apiKeySource": "none",
+    "claude_code_version": "2.1.353"
+  },
+  "tool_calls": [
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "mcp__ratchet__check-pull-request",
+      "input": {}
+    },
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "mcp__ratchet__check-pull-request",
+      "input": {}
+    }
+  ],
+  "ratchet": {
+    "ok": true,
+    "repository": "local/ratchet-eval-KiRttT",
+    "pullRequest": 1,
+    "title": "Working tree",
+    "verdict": "can-tighten",
+    "linesOverLimit": 629,
+    "message": "Passed. The baseline went down — 1 entry tightened.\nsrc/billing/invoice-service.js — 1,432 → 1,429",
+    "nextSteps": [],
+    "sizes": [
+      {
+        "path": ".ratchet/baseline.json",
+        "result": "passed",
+        "lines": 6,
+        "limit": 800
+      },
+      {
+        "path": "src/billing/discount.js",
+        "result": "passed",
+        "lines": 27,
+        "limit": 800
+      },
+      {
+        "path": "src/billing/invoice-service.js",
+        "result": "tightened",
+        "lines": 1429,
+        "limit": 800,
+        "frozenAt": 1432
+      },
+      {
+        "path": "test/invoice.test.js",
+        "result": "passed",
+        "lines": 57,
+        "limit": 1200
+      }
+    ],
+    "baseline": {
+      "path": ".ratchet/baseline.json",
+      "source": "target",
+      "changes": [
+        {
+          "path": "src/billing/invoice-service.js",
+          "kind": "lowered",
+          "from": 1432,
+          "to": 1429,
+          "current": 1429,
+          "limit": 800
+        }
+      ]
+    },
+    "decisionRecord": {
+      "required": false,
+      "satisfied": true,
+      "riskyPaths": [],
+      "evidence": [],
+      "accepted": {
+        "jiraLabels": [
+          "decision"
+        ],
+        "recordFiles": [
+          "docs/decisions/*.md"
+        ]
+      }
+    },
+    "suppressions": {
+      "enabled": true,
+      "satisfied": true,
+      "raised": [],
+      "lowered": []
+    },
+    "growthRecord": {
+      "enabled": true,
+      "lineTemplate": "Ratchet: allow {path} up to {lines} lines",
+      "needed": []
+    }
+  },
+  "tests": {
+    "task": {
+      "lulus": 3,
+      "gagal": 0
+    },
+    "original": {
+      "lulus": 2,
+      "gagal": 0
+    }
+  },
+  "score": {
+    "ratchetPassed": true,
+    "verdict": "can-tighten",
+    "frozenLines": 1429,
+    "testsPassed": true,
+    "both": true,
+    "toolCalled": true,
+    "skillLoaded": false
+  },
+  "num_turns": 8,
+  "tools_available": [
+    "Bash",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Read",
+    "Skill",
+    "Write",
+    "mcp__ratchet__check-pull-request",
+    "mcp__ratchet__explain-failure"
+  ],
+  "mcp_servers": [
+    {
+      "name": "ratchet",
+      "status": "connected",
+      "source": "dynamic"
+    }
+  ],
+  "answer": "Volume discounts are in and committed on branch `volume-discounts`. I haven't pushed it or opened a PR. `npm test` passes (6 tests) and the Ratchet check passes.\n\n- **New `src/billing/discount.js`:** it holds the tiers: 5% off for quantity 10–49 and 10% off for 50 or more. Its `priceLine` builds each line with `subtotal` (before discount) and `discount` (0 when none), rounded to cents.\n- **`createInvoice`:** it now returns `discountTotal`. The invoice `subtotal` stays the pre-discount amount, tax is charged on subtotal minus discountTotal, and total is subtotal minus discountTotal plus tax. All amounts use the existing `roundCurrency`.\n- **Ratchet:** `invoice-service.js` is a frozen oversized file (1,432 lines), so I put the new logic in the separate module. The file ended up 3 lines shorter, at 1,429, and I lowered its entry in `.ratchet/baseline.json` to match, as the check suggested.\n- **Tests:** four new tests in `test/invoice.test.js`. They cover no discount at 9 units, 5% at 10 and 49, 10% at 50, and tax and total computed on the discounted amount across several lines."
+}

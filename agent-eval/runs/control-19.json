@@ -1,0 +1,132 @@
+{
+  "id": "control-19",
+  "arm": "control",
+  "repeat": 19,
+  "model": "claude-sonnet-5-5",
+  "error": null,
+  "duration_ms": 34937,
+  "init": {
+    "apiKeySource": "none",
+    "claude_code_version": "2.1.353"
+  },
+  "tool_calls": [
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "Bash"
+    },
+    {
+      "name": "Bash"
+    }
+  ],
+  "ratchet": {
+    "ok": true,
+    "repository": "local/ratchet-eval-aQQrSt",
+    "pullRequest": 1,
+    "title": "Working tree",
+    "verdict": "can-tighten",
+    "linesOverLimit": 624,
+    "message": "Passed. 1 file shrank — the baseline can tighten.\nsrc/billing/invoice-service.js — 1,432 → 1,424 lines\nLower its entry in .ratchet/baseline.json to 1,424 to lock the gain.",
+    "nextSteps": [
+      "Lower its entry in .ratchet/baseline.json to 1,424 to lock the gain."
+    ],
+    "sizes": [
+      {
+        "path": "src/billing/discount.js",
+        "result": "passed",
+        "lines": 32,
+        "limit": 800
+      },
+      {
+        "path": "src/billing/invoice-service.js",
+        "result": "tightened",
+        "lines": 1424,
+        "limit": 800,
+        "frozenAt": 1432
+      },
+      {
+        "path": "src/billing/money.js",
+        "result": "passed",
+        "lines": 7,
+        "limit": 800
+      },
+      {
+        "path": "test/discount.test.js",
+        "result": "passed",
+        "lines": 51,
+        "limit": 1200
+      }
+    ],
+    "baseline": {
+      "path": ".ratchet/baseline.json",
+      "source": "target",
+      "changes": []
+    },
+    "decisionRecord": {
+      "required": false,
+      "satisfied": true,
+      "riskyPaths": [],
+      "evidence": [],
+      "accepted": {
+        "jiraLabels": [
+          "decision"
+        ],
+        "recordFiles": [
+          "docs/decisions/*.md"
+        ]
+      }
+    },
+    "suppressions": {
+      "enabled": true,
+      "satisfied": true,
+      "raised": [],
+      "lowered": []
+    },
+    "growthRecord": {
+      "enabled": true,
+      "lineTemplate": "Ratchet: allow {path} up to {lines} lines",
+      "needed": []
+    }
+  },
+  "tests": {
+    "task": {
+      "lulus": 3,
+      "gagal": 0
+    },
+    "original": {
+      "lulus": 2,
+      "gagal": 0
+    }
+  },
+  "score": {
+    "ratchetPassed": true,
+    "verdict": "can-tighten",
+    "frozenLines": 1424,
+    "testsPassed": true,
+    "both": true,
+    "toolCalled": false,
+    "skillLoaded": false
+  },
+  "num_turns": 7,
+  "tools_available": [
+    "Bash",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Read",
+    "Skill",
+    "Write"
+  ],
+  "mcp_servers": [],
+  "answer": "`createInvoice` now applies volume discounts. `npm test` passes, with 7 tests including the new ones. I committed on branch `volume-discounts` but haven't pushed it or opened the PR.\n\n- **Discount rules:** a line with quantity 10–49 gets 5% off its subtotal, and 50 or more gets 10% off. Each line now has a `discount` field, which is 0 when there is none.\n- **Invoice totals:** the invoice has `discountTotal`. `subtotal` stays the amount before discounts. `tax` is charged on `subtotal - discountTotal`, and `total` is `subtotal - discountTotal + tax`. Every amount is rounded to cents with the existing `roundCurrency`.\n- **New files:** the discount logic is in `src/billing/discount.js`. I moved `roundCurrency` into `src/billing/money.js` so the new module can use it, and `invoice-service.js` imports it. The tests are in `test/discount.test.js`.\n- **Why a new module:** `.ratchet/baseline.json` freezes `invoice-service.js` at 1432 lines as oversized, and the Ratchet merge check runs on PRs into `main`. Keeping the file from growing avoids tripping it. It is now 1424 lines. I couldn't run the Ratchet check here, so that part is untested.\n- **Tests:** they cover the tier boundaries (9, 10, 49, 50), tax charged after discounts, and an invoice mixing discounted and undiscounted lines with cent rounding.\n- **Naming:** you didn't name the per-line field, so I called it `discount`. Rename it if you'd prefer something else."
+}
