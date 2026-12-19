@@ -46,6 +46,10 @@ counts, even without access to the repository.
   that issue), plus `repository` only when the tool asks for it. `nextSteps` is the smallest change that makes each item pass.
 - A risky-path change needs a record → ask the author for title, background and decision, then `draft-decision-record`;
   return the Markdown and the `path` to commit it at, or name one of `jiraLabels` to add to the linked issue instead.
+- A frozen file may grow only up to the ceiling a decision record names: the line `Ratchet: allow <path> up to <N> lines`
+  in a linked Jira issue that keeps the `decision` label, or in a new `docs/decisions/<name>.md` in the pull request. Such a
+  file comes back with `result` `allowed-by-decision` plus `decision.ceiling` and `decision.source`; take `<N>` from the
+  author, never from the current size.
 
 Rules: never invent a decision or a number; quote the tool's `message` for the verdict; pass `language: "ms"` for Malay.
 If a tool returns `ok: false`, show its `error` in one sentence and suggest the next step.
