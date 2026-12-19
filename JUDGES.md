@@ -43,6 +43,12 @@ can watch the real merge check run (about 3 minutes).
    "DEMO-7 Index invoices by tax region". Open the issue, then **View app actions** and **Ratchet**, and press **Run checks**
    on the demo page. About 10 seconds later that pull request passes with "Decision record:" and the issue key, and the
    Jira panel lists it as Passed.
+7b. **Optional: let a frozen file grow** (about 2 minutes; needs step 7). Open the decision issue from step 7 and add one line
+   to its description, in the format the Jira panel shows (it has a **Copy line** button):
+   `Ratchet: allow src/billing/invoice-service.ts up to 1,520 lines`. Put the issue key in the description of
+   pull request 1, "Add volume discounts to invoices", as well and press **Run checks** on the demo page. About 10 seconds later pull request 1 passes at
+   1,498 lines and its panel reads "Allowed by" the issue key "up to 1,520 lines". Remove the line, press **Run checks** again,
+   and it fails again. I measured this on the production apps on 19 December 2026.
 8. **Optional: ask from an MCP client** (about 3 minutes; needs step 7 and an MCP client that supports OAuth, for example
    MCP Inspector). In admin.atlassian.com open your site, **Site settings**, **Connected apps**, then **Ratchet for Jira**, and
    under Tools press **Enable tools**. In the client add a streamable HTTP server at
@@ -54,7 +60,7 @@ can watch the real merge check run (about 3 minutes).
    commit it at, and writes nothing. Each call took 2 to 4 seconds in my test.
 
 Step 2 needs nothing but Ratchet. Step 4 shows the same three verdicts on real pull requests. Step 5 is the same verdict as a Bitbucket merge check. Step 6 is the only step that merges.
-Step 7 shows the other way to record a decision: a Jira issue instead of a file in the repository.
+Step 7 shows the other way to record a decision: a Jira issue instead of a file in the repository. Step 7b is the one way a frozen file may grow: a decision record that names the file and a ceiling.
 Step 8 asks the same questions from an agent, through Atlassian's MCP server.
 
 ## What to expect on each plan

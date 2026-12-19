@@ -40,7 +40,10 @@ that, every pull request is checked against five rules:
 
 - **Size limits.** 800 lines per file by default, 1,200 for tests and 1,500 for docs. An admin changes them on the settings page.
 - **Frozen baseline.** A frozen file may shrink but may not grow. **Create baseline** reads the main branch and gives you the file
-  to commit. Ratchet never writes to your repository.
+  to commit. Ratchet never writes to your repository. The one way out: a decision record with a line such as
+  `Ratchet: allow src/billing/invoice-service.ts up to 1,520 lines` lets that file grow up to that number and no further. On
+  19 Dec 2026 on the production apps, pull request 1 passed at 1,498 lines this way and failed again once the Jira issue lost
+  its `decision` label.
 - **Decision records.** A change to a risky path, such as a migration or a dependency manifest, needs a Jira issue labelled
   `decision` or a new file under `docs/decisions/`.
 - **Locking in progress.** When a frozen file shrinks, the check passes and names the new, lower number to commit, so the gain

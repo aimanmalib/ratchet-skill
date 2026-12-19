@@ -32,6 +32,9 @@ Ratchet mengukur fail yang sudah terlalu besar dan membekukannya dalam `.ratchet
 disemak dengan lima peraturan: had saiz (800 baris lalai, 1,200 untuk ujian, 1,500 untuk dokumen), baseline beku, rekod keputusan
 untuk laluan berisiko (isu Jira berlabel `decision` atau fail baharu di bawah `docs/decisions/`), mengunci kemajuan bila fail
 mengecil, dan bilangan komen penindas (`eslint-disable`, `@ts-ignore`, `noqa`) yang tidak boleh naik tanpa rekod keputusan.
+Fail beku boleh membesar hanya bila rekod keputusan mengandungi baris seperti
+`Ratchet: allow src/billing/invoice-service.ts up to 1,520 lines`, dan hanya sehingga nombor itu. Pada 19 Dis 2026 di app production,
+PR 1 lulus pada 1,498 baris dengan cara ini dan gagal semula selepas isu Jira kehilangan label `decision`.
 
 Setiap keputusan menamakan fail dan perubahan terkecil yang akan lulus. Tiada model bahasa di dalam semakan, jadi pull request
 yang sama mendapat jawapan yang sama setiap kali.
