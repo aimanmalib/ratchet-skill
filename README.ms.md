@@ -3,7 +3,7 @@
 <h1 align="center">Ratchet: SKILL.md dan panduan juri</h1>
 
 <p align="center"><b>Piawai kod yang hanya boleh menjadi lebih baik: fail yang dibekukan boleh mengecil, tidak boleh membesar</b><br>
-<a href="https://youtu.be/foOKLReUaSg">▶︎ Video demo, 131 s</a> · <a href="JUDGES.md">Panduan juri (Inggeris)</a> · <a href="SKILL.md">SKILL.md</a> · <a href="README.md">English</a><br>
+<a href="https://youtu.be/qZwhptJrFoQ">▶︎ Video demo, 164 s</a> · <a href="JUDGES.md">Panduan juri (Inggeris)</a> · <a href="SKILL.md">SKILL.md</a> · <a href="README.md">English</a><br>
 Dibina di Malaysia oleh <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 Ratchet ialah semakan gabung (merge check) Bitbucket Cloud yang dibina atas Atlassian Forge, disertakan dalam
