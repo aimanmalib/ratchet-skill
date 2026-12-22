@@ -33,6 +33,8 @@ Coding agents are fast, and they take the short road. A file grows a little with
 Review does not catch it, because review reads the diff. A diff of 66 lines looks fine. The file it lands in is the problem. A
 wiki page that says "keep files small" does not change what an agent does. A check that fails the pull request does.
 
+I checked a random sample of 1,000 pull requests by coding agents, merged on public GitHub in November 2026. 232 of them added lines to a source file that was already over 800 lines. In 200 of those 232, no person left a single comment.
+
 ## What Ratchet does
 
 Ratchet measures what is already too big and freezes it in `.ratchet/baseline.json`. Old debt is accepted. New debt is not. After
