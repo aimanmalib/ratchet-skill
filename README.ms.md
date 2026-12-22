@@ -10,6 +10,8 @@ Ratchet ialah semakan gabung (merge check) Bitbucket Cloud yang dibina atas Atla
 **Codegeist 2026: Build with context. Ship with confidence.** Fail yang sudah terlalu besar dibekukan. Fail yang dibekukan boleh mengecil, tetapi
 tidak boleh membesar.
 
+Cuba merge check ini dalam pelayar, tanpa memasang apa-apa: https://ratchet.sasateguh.com. Video demo (2:58): https://youtu.be/MILi6MVjnjY.
+
 Repo ini memuat bahagian terbuka penyertaan. Pautan pemasangan ada dalam borang penyertaan; kod sumber app kekal dalam repo
 berasingan yang tertutup.
 

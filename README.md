@@ -10,6 +10,8 @@ Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href
 
 Ratchet is a Bitbucket merge check that freezes oversized files: a pull request that grows one from 1,432 to 1,498 lines fails.
 
+Try the merge check in your browser, nothing to install: https://ratchet.sasateguh.com. Demo video (2:58): https://youtu.be/MILi6MVjnjY.
+
 <p align="center"><img src="media/pr-gagal-saiz.png" width="800" alt="Pull request 1: Ratchet fails the check because a frozen file grew from 1,432 to 1,498 lines"></p>
 
 Ratchet is a Bitbucket Cloud merge check built on Atlassian Forge, entered in
